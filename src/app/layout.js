@@ -1,14 +1,23 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Montserrat, Oswald } from "next/font/google";
 import "./globals.css";
+import Menu from "@/app/components/Menu";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
+  weight: ['200', '300', '400', '500', '600']
+})
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ['200', '300', '400', '500', '600']
+})
+
+const oswald = Oswald({
+  variable: "--font-oswald",
+  subsets: ["latin"],
+  weight: ['200', '300', '400', '500', '600']
 });
 
 export const metadata = {
@@ -20,8 +29,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${montserrat.variable} ${oswald.variable} antialiased`}
       >
+        <Menu />
         {children}
       </body>
     </html>
